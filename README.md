@@ -2,7 +2,7 @@
 
 A school operations portal for learner records, enrollments, attendance coordination, guardians, and announcements.
 
-**Status:** Functional portfolio MVP scaffold with tenant-scoped records, account registration/login, configurable workflow transitions, related records, activity history, dashboard metrics, and responsive web UI. It is not represented as a hardened enterprise production service.
+**Status:** Functional MVP with tenant-scoped records, account registration/login, configurable workflow transitions, related records, activity history, dashboard metrics, and responsive web UI. It is not represented as a hardened enterprise production service.
 
 ## Product scope
 
@@ -101,8 +101,8 @@ The domain tool is implemented in a dedicated FastAPI service under `python-serv
 
 `POST /api/v1/import/learners` previews a CSV import with row validation. The connector is an independent demo; production MIS integration needs vendor authorization and Wonde API credentials. The Wonde Portals module is represented in the school workspace.
 
-## Reference and independence
+## Project independence
 
-Reference product: https://www.wonde.com/products/portals/. This repository is an independent portfolio implementation of similar problem areas and workflows. It is not affiliated with, endorsed by, or a copy of the reference company. No proprietary source code, logo, or private assets are included.
+This codebase is developed independently and is not affiliated with or endorsed by any third-party company. It uses its own implementation and does not include third-party proprietary source code, logos, or private assets.
 
 CSV import preview: `POST /api/v1/import/learners`. Production school MIS connectivity requires approved vendor access, API credentials, and field mapping.
