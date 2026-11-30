@@ -2,6 +2,7 @@
 // Build: g++ -std=c++20 -O2 -Wall -Wextra -pedantic csv_import_validator.cpp -o csv_import_validator
 // Run:   ./csv_import_validator learners.csv
 // Validates import structure without printing learner values or persisting records.
+#include <cctype>
 #include <fstream>
 #include <iostream>
 #include <sstream>
