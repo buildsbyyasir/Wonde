@@ -1,0 +1,31 @@
+services:
+  python:
+    build:
+      context: ./python-service
+    restart: unless-stopped
+    ports:
+      - "8104:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: local_root_change_me
+      MYSQL_DATABASE: wonde
+      MYSQL_USER: wonde
+      MYSQL_PASSWORD: wonde_local
+    ports:
+      - "3318:3306"
+    volumes:
+      - wonde-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uwonde", "-pwonde_local"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  wonde-mysql:

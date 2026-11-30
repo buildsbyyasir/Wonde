@@ -1,0 +1,25 @@
+export const project = {
+  name: "Wonde",
+  tagline: "School data and connected portals for learners, families, and staff.",
+  description: "An independent education data-integration and portal MVP for schools, learners, guardians, staff, attendance, CSV imports, and a Wonde Portals-style access layer.",
+  entity: "Learner",
+  plural: "Learners",
+  statuses: ["enrolled", "active", "at_risk", "withdrawn", "completed"],
+  defaultStatus: "enrolled",
+  actions: [
+    { key: "activate", label: "Activate", status: "active" },
+    { key: "flag_risk", label: "Flag for review", status: "at_risk" },
+    { key: "withdraw", label: "Withdraw", status: "withdrawn" },
+    { key: "complete", label: "Mark complete", status: "completed" },
+  ],
+  fields: [
+    { key: "studentId", label: "Student ID", type: "text" },
+    { key: "yearGroup", label: "Year group", type: "text" },
+    { key: "guardianEmail", label: "Guardian email", type: "email" },
+    { key: "schoolId", label: "School ID", type: "text" },
+    { key: "attendancePct", label: "Attendance (%)", type: "number" },
+    { key: "dataSource", label: "Data source", type: "text" },
+  ],
+  children: ["Wonde Portals", "Schools", "Guardians", "Staff accounts", "Attendance records", "Data sync runs"],
+  delegate: "learner",
+} as const;
